@@ -27,7 +27,7 @@ Basically, this is shown when the user wants to see more information of the game
 The next block in the json file is the "table" definition. This value is optional, the user does not necessarily need to define it. If no table was definded, the default table is displayed later in the game.
 The table is an object, which the values widht, hight (both integers), which are defining the size of the table itselfe. the next value is the texture of the table. this is the name of the image, which is displayed as table. it should also appear in the previously mentioned "resources" array.
 
-The next value "seats", describes where the players are located on the table, it must contain 8 seats at maximum. "seats" is an array of objects, where each object has the variable "id" which is the id of the seat, "position", where it is located on the table (usually at the borders), rotation (currently not implemented) and "width" and "height", which defines the zone of the table, just the assigned user is able to see. The last value "rotation" describes the snaping radius, so when a game object is dragged in the near of this radius, the object automatically snaps to this point.
+The next value "seats", describes where the players are located on the table, it must contain 8 seats at maximum. "seats" is an array of objects, where each object has the variable "id" which is the id of the seat, "position", where it is located on the table (usually at the borders), rotation and "width" and "height", which defines the zone of the table, just the assigned user is able to see. The last value "rotation" describes the snaping radius, so when a game object is dragged in the near of this radius, the object automatically snaps to this point.
 
 ```json
   "table":{
@@ -47,10 +47,66 @@ The next value "seats", describes where the players are located on the table, it
   }
 ```
 
+This is leading us over to the "snapzones" variable of the file. Seats a bit similar to the snapzones. Snapzones can be placed in the editor and contain the position, radius and an optional id (the id is just used by user scribts).
+Snapzones are, like seats, points where a game object orientates it selfe to the given position, if it is inside of the radius.
+This can be placed in the editor, so it is easier for the user to positionize game objects later in the gameplay.
+A snapzon can be for example a position, where the user has to put his token often. rotaion is used to automatically rotate the object and it has to be in the range of 0 to 2PI (radiands).
+
 ```json
+  "snapzones":[
+    {
+      "id":"testSnap",
+      "position":{"x":150,"y":150},
+      "rotation":1.50
+      "radius":320
+    }
 ```
 
 ```json
+"object_def":{
+    "wordcard":{
+      "classification": "card",
+      "type": "wordcard",
+      "width": 100,
+      "height": 75,
+      "isStackable": true,
+      "isTurnable": true,
+      "surfaceIndex":0,
+
+      "surfaces":[
+        {
+          "texture": "c1.png",
+          "text": [
+            {
+              "position": {
+                "x": 0,
+                "y": 0
+              },
+              "content": "surfaces.0",
+              "size": 12,
+              "color": "0x11ff3d",
+              "font": "monospace"
+            }
+          ]
+        },
+        {
+          "texture": "back.png",
+          "text": [
+            {
+              "position": {
+                "x": 0,
+                "y": 0
+              },
+              "content": "testtext",
+              "size": 172,
+              "color": "0x11ff3d",
+              "font": "monospace"
+            }
+          ]
+        }
+      ]
+    }
+  }
 ```
 
 ```json
