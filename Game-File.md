@@ -5,12 +5,12 @@ the game file aka "def.json" is a file every game needs. It defines all values, 
 The file itselfe consist of various values. First, it starts with the name of the game, followed by the creators username. The next value is called "resources" and is an array of images, which the game needs to display all game objects. So every resource should be named in this array. If an texture is references in an object, but is not loaded by using this array, then a default texture is used.
 
 The resources are stored in public/resources/<username>/<gamename>/
-this path has to be combined. So the filenames inside of the resources array are just relative. Just save everything plane inside of this folder.
+this path has to be combined. So the filenames inside of the resources array are just relative. Just save everything plane inside of this folder. Just *.png and *,jpg are allowed.
 ```json
 {
   "name":"codewords <string>",
   "creator":"mick <string>",   
-  "resources":["c1.png", "c2.png","filename.extension<string>"]    
+  "resources":["c1.png", "c2.png","back.png","table.jpg","filename.extension<string>"]    
   
 ```
 
@@ -71,8 +71,8 @@ The definition contains the type (again, should be same as key)(string), a class
 the width and height of the card (both integers), isStackable (boolean), true, if the user is able to put it on a stack of other objects (of the same type). E.g. cards are stackable, but it does not make sense if the tokens of a chess game would be stackable. "isTurnable" means that the object can be turned (e.g. a card), if it is turnable, it needs to have more than one surface. "surfaceIndex" says, which of the surfaces is currently on top (visible to all users).
 "surfaces" is an array of surface objects and defines the surfaces itself.
 A surface consints of an optional "texture" (the name of the texture needs to be defined in the resources array),
-an optional color (interger, hex, colorString) and optional text.
-The text field itselfe is an array, because a surface can constist of more than one text-lable. a text object contains the position (relative to the cards position), content (the actual text as string), size (fontsize), color (color of the text as interger,hex,colorString) and font (default is "monospace")
+an optional color (interger, colorString) and optional text.
+The text field itselfe is an array, because a surface can constist of more than one text-lable. a text object contains the position (relative to the cards position), content (the actual text as string), size (fontsize), color (color of the text as interger,colorString) and font (default is "monospace")
 
 ```json
 "object_def":{
@@ -88,7 +88,7 @@ The text field itselfe is an array, because a surface can constist of more than 
       "surfaces":[
         {
           "texture": "c1.png",
-          "color":0xFFFFFF,
+          "color":"0xFFFFFF",
           "text": [
             {
               "position": {
@@ -126,18 +126,29 @@ The text field itselfe is an array, because a surface can constist of more than 
  "stacks":[
     {
       "position":{"x":100,"y":100},
+      "rotation":0.34,
       "content":[
         {
           "type":"wordcard",
           "overwrite":{
              "position":{"x":0,"y":0},
-             "surfaces.0":{"texture":"Altenheim.png"}
+             "surfaces.0":{"texture":"c2.png"}
         }
     }
   ]
 ```
 
 ```json
+ "unstacked":[
+    {
+      "type":"stone",
+      "overwrite":{
+        "position":{"x":10,"y":10},
+        "surfaces.0":{"texture":"s1.png","color":"0x4286f4"}
+      }
+    }
+  ]
+}
 ```
 
 ```json
