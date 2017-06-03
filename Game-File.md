@@ -50,17 +50,29 @@ The next value "seats", describes where the players are located on the table, it
 This is leading us over to the "snapzones" variable of the file. Seats a bit similar to the snapzones. Snapzones can be placed in the editor and contain the position, radius and an optional id (the id is just used by user scribts).
 Snapzones are, like seats, points where a game object orientates it selfe to the given position, if it is inside of the radius.
 This can be placed in the editor, so it is easier for the user to positionize game objects later in the gameplay.
-A snapzon can be for example a position, where the user has to put his token often. rotaion is used to automatically rotate the object and it has to be in the range of 0 to 2PI (radiands).
+A snapzon can be for example a position, where the user has to put his token often. rotaion is used to automatically rotate the object and it has to be in the range of 0 to 2PI (radiands in float).
 
 ```json
   "snapzones":[
     {
       "id":"testSnap",
       "position":{"x":150,"y":150},
-      "rotation":1.50
+      "rotation":1.50,
       "radius":320
     }
 ```
+
+The next field of the game definition is one of the most important. It is called "object_def" and contains all informaion about the gameobject. A game object like for example a token or a card has to be defined in the "object_def" object first, becaus an instance of it can be created.
+
+A key in the "object_def" is the type of the object, e.g. "card", the value is the definition of this type.
+
+the definition contains various values, some of them are optional.
+The definition contains the type (again, should be same as key)(string), a classification ("card","token",...)(string),
+the width and height of the card (both integers), isStackable (boolean), true, if the user is able to put it on a stack of other objects (of the same type). E.g. cards are stackable, but it does not make sense if the tokens of a chess game would be stackable. "isTurnable" means that the object can be turned (e.g. a card), if it is turnable, it needs to have more than one surface. "surfaceIndex" says, which of the surfaces is currently on top (visible to all users).
+"surfaces" is an array of surface objects and defines the surfaces itself.
+A surface consints of an optional "texture" (the name of the texture needs to be defined in the resources array),
+an optional color (interger, hex, colorString) and optional text.
+The text field itselfe is an array, because a surface can constist of more than one text-lable. a text object contains the position (relative to the cards position), content (the actual text as string), size (fontsize), color (color of the text as interger,hex,colorString) and font (default is "monospace")
 
 ```json
 "object_def":{
@@ -76,6 +88,7 @@ A snapzon can be for example a position, where the user has to put his token oft
       "surfaces":[
         {
           "texture": "c1.png",
+          "color":0xFFFFFF,
           "text": [
             {
               "position": {
@@ -110,6 +123,18 @@ A snapzon can be for example a position, where the user has to put his token oft
 ```
 
 ```json
+ "stacks":[
+    {
+      "position":{"x":100,"y":100},
+      "content":[
+        {
+          "type":"wordcard",
+          "overwrite":{
+             "position":{"x":0,"y":0},
+             "surfaces.0":{"texture":"Altenheim.png"}
+        }
+    }
+  ]
 ```
 
 ```json
