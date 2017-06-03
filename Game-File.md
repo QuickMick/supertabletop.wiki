@@ -6,7 +6,7 @@ The file itselfe consist of various values. First, it starts with the name of th
 
 The resources are stored in public/resources/<username>/<gamename>/
 this path has to be combined. So the filenames inside of the resources array are just relative. Just save everything plane inside of this folder.
-
+`if(x == 1)`
 `
 {
   "name":"codewords", // string
