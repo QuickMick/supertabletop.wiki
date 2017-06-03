@@ -8,8 +8,8 @@ The resources are stored in public/resources/<username>/<gamename>/
 this path has to be combined. So the filenames inside of the resources array are just relative. Just save everything plane inside of this folder.
 ```json
 {
-  "name":"codewords", 'string'
-  "creator":"mick",   
-  "resources":[..]    
+  "name":"codewords <string>",
+  "creator":"mick <string>",   
+  "resources":["c1.png", "c2.png","filename.extension<string>"]    
   
 ```
