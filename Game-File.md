@@ -1,5 +1,3 @@
-# Game File
-
 the game file aka "def.json" is a file every game needs. It defines all values, which are necessary in order to load and play the game.
 
 The file itselfe consist of various values. First, it starts with the name of the game, followed by the creators username. The next value is called "resources" and is an array of images, which the game needs to display all game objects. So every resource should be named in this array. If an texture is references in an object, but is not loaded by using this array, then a default texture is used.
@@ -65,6 +63,8 @@ A snapzon can be for example a position, where the user has to put his token oft
 The next field of the game definition is one of the most important. It is called "object_def" and contains all informaion about the gameobject. A game object like for example a token or a card has to be defined in the "object_def" object first, becaus an instance of it can be created.
 
 A key in the "object_def" is the type of the object, e.g. "card", the value is the definition of this type.
+the reason why type is inside of the object also is, that you are able to define diferent prefabs of the same type.
+So you can reate a red card and a green card, but both are of the same type, so they can stacked together.
 
 the definition contains various values, some of them are optional.
 The definition contains the type (again, should be same as key)(string), a classification ("card","token",...)(string),
@@ -121,6 +121,9 @@ The text field itselfe is an array, because a surface can constist of more than 
     }
   }
 ```
+The next value of the game definition is called "stacks", it contains an array of all prefabricated stacks in the game. A stack is for example a bunch of grouped cards (e.g. poker cards) and the user is able to shuffle it and draw from it.
+A stack object is an object which contains the "position" and "rotation" of the stack and its content. The apperiance of the stack is defined by its first card. Just objects with the same classification and the same type can be in a stack.
+the "content" of the stack is an array, which contains "instances" of objects which are defined in the "object_def" array. EXCEPT, they do not contain any position or rotaion value. See unstacked, for how the instantiation works.
 
 ```json
  "stacks":[
@@ -138,10 +141,16 @@ The text field itselfe is an array, because a surface can constist of more than 
   ]
 ```
 
+The "unstacked" array contains instances of game objects, which are not part of a stack.
+The first value of an object, which is in this array is the "type", aka key in the "object_def" array.
+e.g. "wordcard" in this case. When the object gets created in the game, it looks up the values from "object_def"."wordcard" and then iterates over the "overwrite" object, and overwrites each default value, whith the value defined in the instance.
+You are able to put in paths there also. In this case, the position of the object is defined. Position was not declared in the original object definition, so in this case, it is created instead.
+The next overwrite is "surfaces.0", this means, it takes the "surfaces" value of the definistion, then takes array position 0 and puts in the value. In this case every value of surface.0 is overwritten.
+
 ```json
  "unstacked":[
     {
-      "type":"stone",
+      "type":"wordcard",
       "overwrite":{
         "position":{"x":10,"y":10},
         "surfaces.0":{"texture":"s1.png","color":"0x4286f4"}
@@ -150,7 +159,5 @@ The text field itselfe is an array, because a surface can constist of more than 
   ]
 }
 ```
-
-```json
-```
+NOTE: stacked and unstacked will probably be combined later in the development process.
 
