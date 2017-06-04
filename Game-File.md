@@ -127,11 +127,14 @@ The next value of the game definition is called "stacks", it contains an array o
 A stack object is an object which contains the "position" and "rotation" of the stack and its content. The apperiance of the stack is defined by its first card. Just objects with the same classification and the same type can be in a stack.
 the "content" of the stack is an array, which contains "instances" of objects which are defined in the "object_def" array. EXCEPT, they do not contain any position or rotaion value. See unstacked, for how the instantiation works.
 
+value "shuffle" is boolean, and when it is true, then the stacks content gets shuffled while loading.
+
 ```json
  "stacks":[
     {
       "position":{"x":100,"y":100},
       "rotation":0.34,
+      "shuffle":true
       "content":[
         {
           "type":"wordcard",
