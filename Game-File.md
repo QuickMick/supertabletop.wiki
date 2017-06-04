@@ -26,6 +26,7 @@ The next block in the json file is the "table" definition. This value is optiona
 The table is an object, which the values widht, hight (both integers), which are defining the size of the table itselfe. the next value is the texture of the table. this is the name of the image, which is displayed as table. it should also appear in the previously mentioned "resources" array.
 
 The next value "seats", describes where the players are located on the table, it must contain 8 seats at maximum. "seats" is an array of objects, where each object has the variable "id" which is the id of the seat, "position", where it is located on the table (usually at the borders), rotation and "width" and "height", which defines the zone of the table, just the assigned user is able to see. The last value "rotation" describes the snaping radius, so when a game object is dragged in the near of this radius, the object automatically snaps to this point.
+"offset" means, how far the displayed zone is translated away from its origin (position)
 
 ```json
   "table":{
@@ -39,6 +40,7 @@ The next value "seats", describes where the players are located on the table, it
         "rotation":0,
         "width":400,
         "height":100,
+        "offset":{"x":-200,"y":-50},
         "radius":50
       }
     ]
