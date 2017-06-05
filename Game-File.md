@@ -76,6 +76,10 @@ A surface consints of an optional "texture" (the name of the texture needs to be
 an optional color (interger, colorString) and optional text.
 The text field itselfe is an array, because a surface can constist of more than one text-lable. a text object contains the position (relative to the cards position), content (the actual text as string), size (fontsize), color (color of the text as interger,colorString) and font (default is "monospace")
 
+the last value is "hitArea", which is optional. it defines the collision shape, and defines which part of the enitity is clickable. there are currently two shapes defined ("type"= "circle" or "rectangle").
+if the type is circle, a "radius" value is necessary, if the type is "rectangle" the "width" and "hight" values are necessary instead.
+the offset value is optional an says, how much the hitArea is translated away relativly to the startpoint (entityposition)
+
 ```json
 "object_def":{
     "wordcard":{
@@ -119,7 +123,12 @@ The text field itselfe is an array, because a surface can constist of more than 
             }
           ]
         }
-      ]
+      ],
+    "hitArea":{
+          "type":"circle",
+          "offset":{"x":0,"y":0},
+          "radius":25
+      }
     }
   }
 ```
